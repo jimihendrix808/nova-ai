@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nova — Learning AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ Nova — Learning AI</h1>
+            <p class="subtitle">Works across all your devices!</p>
+            
+            <!-- Sync and Control section -->
+            <div class="sync-section">
+                <button id="shareLinkBtn" class="btn sync-btn">🔗 Share to Phone</button>
+                <button id="joinSessionBtn" class="btn sync-btn">📱 Join from Phone</button>
+                <button id="clearMemoryBtn" class="btn clear-btn">🗑️ Clear Memory</button>
+                <div class="sync-status" id="syncStatus">Single device mode</div>
+                <div class="share-link-container" id="shareLinkContainer">
+                    <span id="shareLink"></span>
+                    <button class="copy-btn" onclick="copyToClipboard()">📋 Copy Link</button>
+                </div>
+            </div>
+        </header>
+
+        <div id="chat">
+            <div id="messages"></div>
+            
+            <div class="input-area">
+                <input type="text" id="input" placeholder='Teach me: "hello=Hi there!" or ask anything...' autocomplete="off">
+                <button id="sendBtn">Send</button>
+            </div>
+            
+            <div class="memory-info">
+                <div class="memory-count">
+                    Memory: <span id="memoryCount">0</span> rules • 
+                    <span id="deviceCount">This device only</span>
+                </div>
+                <div id="memoryDisplay"></div>
+            </div>
+        </div>
+        
+        <footer>
+            Teach Nova once, use everywhere. Memory syncs across devices!
+        </footer>
+    </div>
+
+    <script src="nova.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
