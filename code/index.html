@@ -2,51 +2,111 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Nova — Learning AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cross-Device Learning AI</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div class="container">
+    <div id="app">
         <header>
-            <h1>✨ Nova — Learning AI</h1>
-            <p class="subtitle">Works across all your devices!</p>
-            
-            <!-- Sync and Control section -->
-            <div class="sync-section">
-                <button id="shareLinkBtn" class="btn sync-btn">🔗 Share to Phone</button>
-                <button id="joinSessionBtn" class="btn sync-btn">📱 Join from Phone</button>
-                <button id="clearMemoryBtn" class="btn clear-btn">🗑️ Clear Memory</button>
-                <div class="sync-status" id="syncStatus">Single device mode</div>
-                <div class="share-link-container" id="shareLinkContainer">
-                    <span id="shareLink"></span>
-                    <button class="copy-btn" onclick="copyToClipboard()">📋 Copy Link</button>
-                </div>
-            </div>
+            <h1><i class="fas fa-brain"></i> Cross-Device Learning AI</h1>
+            <p class="subtitle">Teach me something. I'll remember it for everyone, everywhere.</p>
         </header>
 
-        <div id="chat">
-            <div id="messages"></div>
-            
-            <div class="input-area">
-                <input type="text" id="input" placeholder='Teach me: "hello=Hi there!" or ask anything...' autocomplete="off">
-                <button id="sendBtn">Send</button>
-            </div>
-            
-            <div class="memory-info">
-                <div class="memory-count">
-                    Memory: <span id="memoryCount">0</span> rules • 
-                    <span id="deviceCount">This device only</span>
+        <main>
+            <section id="chat-section">
+                <div id="chat-container">
+                    <div id="messages">
+                        <div class="message ai-message">
+                            <div class="message-header">
+                                <i class="fas fa-robot"></i> AI Assistant
+                            </div>
+                            <div class="message-content">
+                                Hello! I'm a learning AI. Teach me something by typing below, and I'll remember it across all devices that visit this page!
+                            </div>
+                            <div class="message-time">Just now</div>
+                        </div>
+                    </div>
+                    
+                    <div id="input-container">
+                        <div id="input-area">
+                            <input type="text" id="user-input" placeholder="Type something for me to learn... (e.g., 'The sky is blue' or 'Python is a programming language')">
+                            <button id="send-btn" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i> Teach AI
+                            </button>
+                        </div>
+                        <div id="input-hint">
+                            <i class="fas fa-lightbulb"></i> Everything you teach me gets added to my shared knowledge base
+                        </div>
+                    </div>
                 </div>
-                <div id="memoryDisplay"></div>
-            </div>
-        </div>
-        
+            </section>
+
+            <section id="knowledge-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-database"></i> Shared Knowledge Base</h2>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">Knowledge Items</span>
+                            <span id="knowledge-count" class="stat-value">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Active Devices</span>
+                            <span id="device-count" class="stat-value">1</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Your Device ID</span>
+                            <span id="your-device-id" class="stat-value">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="knowledge-filters">
+                    <button class="filter-btn active" onclick="filterKnowledge('all')">All Knowledge</button>
+                    <button class="filter-btn" onclick="filterKnowledge('yours')">Your Teachings</button>
+                    <button class="filter-btn" onclick="filterKnowledge('popular')">Most Popular</button>
+                </div>
+
+                <div id="knowledge-list-container">
+                    <div id="knowledge-list">
+                        <div class="empty-state">
+                            <i class="fas fa-book-open"></i>
+                            <h3>No knowledge yet</h3>
+                            <p>Be the first to teach me something! Type in the chat above.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="how-it-works">
+                <h2><i class="fas fa-cogs"></i> How It Works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>You Teach Me</h3>
+                        <p>Type any fact, concept, or information in the chat</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>I Learn & Store</h3>
+                        <p>I save what you teach me in a shared knowledge base</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Everyone Benefits</h3>
+                        <p>Other users can see and build upon what you've taught</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
         <footer>
-            Teach Nova once, use everywhere. Memory syncs across devices!
+            <p>This AI learns from all visitors. Deployed on GitHub Pages.</p>
+            <p class="footer-note"><i class="fas fa-exclamation-circle"></i> Note: This demo uses browser storage. For true cross-device sync, a backend would be needed.</p>
         </footer>
     </div>
 
-    <script src="nova.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
